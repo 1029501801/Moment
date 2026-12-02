@@ -1,0 +1,49 @@
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+  servlet:
+    session:
+      timeout: 7d
+      cookie:
+        name: MOMENT_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${MOMENT_COOKIE_SECURE:false}
+
+spring:
+  application:
+    name: moment
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:moment}?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: ${DB_USER:moment}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+  session:
+    store-type: jdbc
+    jdbc:
+      initialize-schema: never
+  jackson:
+    default-property-inclusion: non_null
+
+moment:
+  owner:
+    email: ${MOMENT_OWNER_EMAIL:}
+    password: ${MOMENT_OWNER_PASSWORD:}
+    timezone: ${MOMENT_OWNER_TIMEZONE:Asia/Shanghai}
+  push:
+    public-key: ${VAPID_PUBLIC_KEY:}
+    private-key: ${VAPID_PRIVATE_KEY:}
+    subject: ${VAPID_SUBJECT:mailto:moment@localhost}
+    poll-interval-ms: 30000
+  security:
+    login-max-failures: 10
+    login-window-seconds: 900
+
+mybatis-plus:
+  type-handlers-package: com.moment.persistence
+  configuration:
+    map-underscore-to-camel-case: true
