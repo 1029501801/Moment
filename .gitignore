@@ -1,0 +1,25 @@
+# Java
+backend/target/
+backend/data/
+*.log
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Local execution artifacts
+.superpowers/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
