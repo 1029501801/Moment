@@ -1,0 +1,16 @@
+{$DOMAIN:localhost} {
+    root * /srv
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        Referrer-Policy "no-referrer"
+        Permissions-Policy "notifications=(self), geolocation=(), camera=(), microphone=()"
+        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+    }
+
+    @backend path /api/*
+    reverse_proxy @backend backend:8080
+
+    try_files {path} /index.html
+    file_server
+}

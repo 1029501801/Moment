@@ -1,0 +1,654 @@
+:root {
+  color-scheme: light;
+  font-family: "Aptos", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #202421;
+  background: #f4f1ea;
+  font-synthesis: none;
+  --canvas: #f4f1ea;
+  --paper: #fffdf8;
+  --ink: #202421;
+  --muted: #69716c;
+  --accent: #2f6b5f;
+  --accent-ink: #f9f7f1;
+  --line: #d9d7ce;
+  --amber: #8b673c;
+  --danger: #8c4a42;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--canvas);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--canvas);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(47, 107, 95, 0.35);
+  outline-offset: 3px;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100% - 2rem, 760px);
+  margin: 0 auto;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  position: relative;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  width: 2px;
+  height: 5px;
+  background: var(--ink);
+  transform-origin: bottom;
+  transform: rotate(-24deg);
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.desktop-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.desktop-nav a.router-link-active {
+  color: var(--ink);
+}
+
+.text-button {
+  border: 0;
+  padding: 0.5rem;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.app-main {
+  width: min(100% - 2rem, 760px);
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.app-main--with-nav {
+  padding-bottom: 7rem;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 20;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0.45rem max(0.6rem, calc((100vw - 760px) / 2));
+  border-top: 1px solid var(--line);
+  background: rgba(244, 241, 234, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.bottom-nav a,
+.bottom-nav button {
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  font-size: 0.72rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bottom-nav a span,
+.bottom-nav button span {
+  font-size: 1.05rem;
+}
+
+.bottom-nav .router-link-active {
+  color: var(--accent);
+}
+
+.offline-banner {
+  width: min(100% - 2rem, 760px);
+  margin: 0.75rem auto 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid #cbb990;
+  border-radius: 10px;
+  background: #f4ead5;
+  color: #634b28;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.page-header h1,
+.editor-title {
+  margin: 0;
+  font-family: ui-serif, "Songti SC", "STSong", serif;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.task-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 6vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.task-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--accent);
+}
+
+.task-card--locked {
+  border-color: #b9c8c1;
+}
+
+.task-card-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+}
+
+.task-card h1 {
+  margin: 1.1rem 0 0.8rem;
+  font-family: ui-serif, "Songti SC", "STSong", serif;
+  font-size: clamp(1.8rem, 8vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  min-height: 1.25rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.task-actions,
+.dialog-actions,
+.form-actions,
+.inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.push-settings {
+  margin-top: 2rem;
+}
+
+.task-actions {
+  margin-top: 2rem;
+}
+
+.button {
+  min-height: 44px;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.button--primary {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.button--primary:hover {
+  background: #285b51;
+}
+
+.button--quiet {
+  border-color: var(--line);
+  color: var(--ink);
+  background: transparent;
+}
+
+.button--quiet:hover {
+  background: #f1eee7;
+}
+
+.button--danger {
+  color: var(--danger);
+}
+
+.home-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.home-actions .button {
+  min-height: 56px;
+}
+
+.empty-state,
+.error-state,
+.loading-state {
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.empty-state h2,
+.error-state h2 {
+  margin: 0 0 0.6rem;
+  font-family: ui-serif, "Songti SC", "STSong", serif;
+  font-size: 1.6rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1.35rem;
+  margin-top: 2rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field > label,
+.field-label {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.field small,
+.hint {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #eeece5;
+}
+
+.segmented button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.form-row {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-actions {
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.inline-error,
+.inline-success {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 9px;
+  font-size: 0.88rem;
+}
+
+.inline-error {
+  color: #703d36;
+  background: #f3e3df;
+}
+
+.inline-success {
+  color: #28564d;
+  background: #e1eee9;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(30, 34, 31, 0.45);
+}
+
+.dialog-card {
+  width: min(100%, 440px);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 20px 60px rgba(31, 36, 32, 0.18);
+}
+
+.dialog-card h2 {
+  margin: 0 0 0.65rem;
+  font-family: ui-serif, "Songti SC", "STSong", serif;
+  font-size: 1.55rem;
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.list-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.list-tabs button {
+  min-height: 42px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.list-tabs button[aria-selected="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #e5eee9;
+}
+
+.task-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.task-row:last-child {
+  border-bottom: 0;
+}
+
+.task-row h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.task-row p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.list-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.roaming-panel {
+  padding: clamp(1.5rem, 7vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.roaming-panel h1 {
+  margin: 0.5rem 0 0.8rem;
+  font-family: ui-serif, "Songti SC", "STSong", serif;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.login-card {
+  width: min(100%, 420px);
+  padding: clamp(1.5rem, 8vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.login-card h1 {
+  margin: 0 0 0.6rem;
+  font-family: ui-serif, "Songti SC", "STSong", serif;
+  font-size: 2.5rem;
+  letter-spacing: -0.04em;
+}
+
+.login-card form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.login-card .button {
+  margin-top: 0.5rem;
+}
+
+.quiet-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.skeleton {
+  height: 14rem;
+  border-radius: var(--radius);
+  background: #e8e5dd;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.55; }
+}
+
+@media (min-width: 720px) {
+  .topbar {
+    display: flex;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  .app-main {
+    padding-top: 3rem;
+  }
+
+  .app-main--with-nav {
+    padding-bottom: 4rem;
+  }
+
+  .home-actions {
+    display: flex;
+  }
+
+  .home-actions .button {
+    min-width: 180px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
