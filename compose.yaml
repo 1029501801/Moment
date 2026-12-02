@@ -1,0 +1,59 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-moment}
+      MYSQL_USER: ${DB_USER:-moment}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    volumes:
+      - moment_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-moment}
+      DB_USER: ${DB_USER:-moment}
+      DB_PASSWORD: ${DB_PASSWORD}
+      MOMENT_OWNER_EMAIL: ${MOMENT_OWNER_EMAIL}
+      MOMENT_OWNER_PASSWORD: ${MOMENT_OWNER_PASSWORD}
+      MOMENT_OWNER_TIMEZONE: ${MOMENT_OWNER_TIMEZONE:-Asia/Shanghai}
+      MOMENT_COOKIE_SECURE: "true"
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:owner@example.com}
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - backend
+    volumes:
+      - moment_caddy_data:/data
+      - moment_caddy_config:/config
+
+volumes:
+  moment_mysql:
+  moment_caddy_data:
+  moment_caddy_config:
