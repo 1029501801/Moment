@@ -91,7 +91,7 @@ async function turnOnPush(): Promise<void> {
 </script>
 
 <template>
-  <section aria-labelledby="tasks-title">
+  <section class="task-list-page" aria-labelledby="tasks-title">
     <div class="page-header">
       <div>
         <p class="eyebrow">后台</p>
@@ -100,13 +100,12 @@ async function turnOnPush(): Promise<void> {
       <RouterLink class="button button--primary" :to="{ name: 'task-new' }">＋ 新任务</RouterLink>
     </div>
 
-    <div class="list-tabs" role="tablist" aria-label="任务状态">
+    <div class="list-tabs" role="group" aria-label="任务状态">
       <button
         v-for="tab in tabs"
         :key="tab.value"
         type="button"
-        role="tab"
-        :aria-selected="activeStatus === tab.value"
+        :aria-pressed="activeStatus === tab.value"
         @click="selectTab(tab.value)"
       >
         {{ tab.label }}

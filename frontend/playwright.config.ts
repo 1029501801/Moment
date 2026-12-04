@@ -29,6 +29,7 @@ export default defineConfig({
       env: {
         MOMENT_OWNER_EMAIL: 'owner@moment.local',
         MOMENT_OWNER_PASSWORD: 'local-browser-check',
+        SPRING_DATASOURCE_URL: 'jdbc:h2:mem:moment-e2e;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1',
         SPRING_PROFILES_ACTIVE: 'dev'
       }
     },

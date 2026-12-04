@@ -8,8 +8,16 @@ async function login(page: Page): Promise<void> {
   await expect(page).toHaveURL('/')
 }
 
+async function expectNoHorizontalOverflow(page: Page): Promise<void> {
+  const hasOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+  )
+  expect(hasOverflow).toBe(false)
+}
+
 test('creates a task and finds it in task management', async ({ page }, testInfo) => {
   await login(page)
+  await expectNoHorizontalOverflow(page)
   const title = `浏览器验收 ${Date.now()}`
 
   await page.getByRole('link', { name: '＋ 记录一件事' }).click()
@@ -20,6 +28,7 @@ test('creates a task and finds it in task management', async ({ page }, testInfo
   const taskManagementLink = testInfo.project.name === 'mobile' ? '任务' : '全部任务'
   await page.getByRole('link', { name: taskManagementLink }).click()
   await expect(page.getByRole('heading', { name: title })).toBeVisible()
+  await expectNoHorizontalOverflow(page)
 })
 
 test('keeps the primary mobile navigation usable', async ({ page }, testInfo) => {
@@ -33,4 +42,5 @@ test('keeps the primary mobile navigation usable', async ({ page }, testInfo) =>
 
   await page.getByRole('link', { name: '＋ 记录一件事' }).click()
   await expect(page.getByLabel('任务名称')).toBeFocused()
+  await expectNoHorizontalOverflow(page)
 })

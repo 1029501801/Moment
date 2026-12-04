@@ -4,13 +4,12 @@ export default defineConfig({
   presets: [presetUno()],
   theme: {
     colors: {
-      canvas: '#f4f1ea',
-      paper: '#fffdf8',
-      ink: '#202421',
-      muted: '#69716c',
-      accent: '#2f6b5f',
-      line: '#d9d7ce',
-      amber: '#8b673c'
+      canvas: '#f5f5f7',
+      surface: '#ffffff',
+      ink: '#1d1d1f',
+      muted: '#6e6e73',
+      accent: '#0071e3',
+      line: 'rgba(0, 0, 0, 0.08)'
     }
   }
 })
