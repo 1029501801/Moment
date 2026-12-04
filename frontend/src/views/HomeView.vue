@@ -90,12 +90,12 @@ async function turnOnPush(): Promise<void> {
 
 <template>
   <section aria-labelledby="home-title">
-    <div class="page-header">
+    <div class="home-header">
       <div>
         <p class="eyebrow">此刻</p>
-        <h1 id="home-title">
+        <p class="home-intro">
           {{ taskStore.isLocked ? '先做这一件。' : '现在，做一件事。' }}
-        </h1>
+        </p>
       </div>
       <button
         v-if="pushIsSupported()"
@@ -108,7 +108,9 @@ async function turnOnPush(): Promise<void> {
       </button>
     </div>
 
-    <div v-if="taskStore.loading && !hasDashboard" class="skeleton" aria-label="正在加载"></div>
+    <div v-if="taskStore.loading && !hasDashboard" class="skeleton" aria-label="正在加载">
+      <h1 id="home-title" class="visually-hidden">正在加载当前安排</h1>
+    </div>
 
     <TaskCard
       v-else-if="taskStore.currentTask"
@@ -120,7 +122,7 @@ async function turnOnPush(): Promise<void> {
     />
 
     <div v-else-if="taskStore.error" class="error-state" role="alert">
-      <h2>暂时没有拿到当前安排</h2>
+      <h1 id="home-title">暂时没有拿到当前安排</h1>
       <p class="muted">{{ taskStore.error }}</p>
       <button class="button button--quiet" type="button" @click="taskStore.loadDashboard">
         再试一次
@@ -129,7 +131,7 @@ async function turnOnPush(): Promise<void> {
 
     <div v-else class="empty-state" role="status">
       <p class="eyebrow">留白</p>
-      <h2>现在没有必须推进的任务。</h2>
+      <h1 id="home-title">现在没有必须推进的任务。</h1>
       <p class="muted">记录一件想到的事，或者从漫游任务里找一个低压力入口。</p>
     </div>
 

@@ -22,11 +22,19 @@ async function submit(): Promise<void> {
 
 <template>
   <div class="login-shell">
-    <section class="login-card" aria-labelledby="login-title">
-      <p class="eyebrow">Moment</p>
-      <h1 id="login-title">只面对此刻的一件事。</h1>
-      <p class="muted">任务留在后台，当前行动放在前台。</p>
+    <aside class="login-intro">
+      <div class="brand" aria-hidden="true">
+        <span class="brand-mark"></span>
+        <span>Moment</span>
+      </div>
+      <div>
+        <p class="eyebrow">回到此刻</p>
+        <h1 id="login-title">只面对此刻的一件事。</h1>
+        <p class="login-intro-copy">任务留在后台，当前行动放在前台。</p>
+      </div>
+    </aside>
 
+    <section class="login-card" aria-label="登录 Moment">
       <form @submit.prevent="submit">
         <div class="field">
           <label for="email">邮箱</label>

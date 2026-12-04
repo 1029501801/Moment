@@ -45,7 +45,7 @@ async function complete(): Promise<void> {
 </script>
 
 <template>
-  <section aria-labelledby="roaming-title">
+  <section class="roaming-page" aria-labelledby="roaming-title">
     <div class="page-header">
       <div>
         <p class="eyebrow">随机漫游</p>
@@ -58,7 +58,7 @@ async function complete(): Promise<void> {
 
     <div v-else-if="taskStore.roamingTask" class="roaming-panel">
       <p class="muted">不必比较，只决定要不要从这里开始。</p>
-      <h1>{{ taskStore.roamingTask.title }}</h1>
+      <h2>{{ taskStore.roamingTask.title }}</h2>
       <p v-if="taskStore.roamingTask.estimatedDurationMin" class="muted">
         预估 {{ taskStore.roamingTask.estimatedDurationMin }} 分钟
       </p>

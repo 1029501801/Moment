@@ -158,7 +158,7 @@ async function save(): Promise<void> {
 </script>
 
 <template>
-  <section aria-labelledby="editor-title">
+  <section class="editor-page" aria-labelledby="editor-title">
     <div class="page-header">
       <div>
         <p class="eyebrow">{{ editing ? '编辑任务' : '记录一件事' }}</p>

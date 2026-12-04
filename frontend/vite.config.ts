@@ -17,8 +17,8 @@ export default defineConfig({
         name: 'Moment',
         short_name: 'Moment',
         description: '把当前行动放到前台。',
-        theme_color: '#f4f1ea',
-        background_color: '#f4f1ea',
+        theme_color: '#f5f5f7',
+        background_color: '#f5f5f7',
         display: 'standalone',
         start_url: '/',
         icons: [

@@ -34,7 +34,7 @@ const deadlineLabel = computed(() => props.task.deadlineAt
       <span v-else>现在可以做</span>
       <span v-if="scheduleLabel">· {{ scheduleLabel }}</span>
     </div>
-    <h1>{{ task.title }}</h1>
+    <h1 id="home-title">{{ task.title }}</h1>
     <div class="task-meta">
       <span v-if="task.type === 'ROAMING'">漫游任务</span>
       <span v-if="deadlineLabel">{{ task.overdue ? '原计划' : '截止' }} {{ deadlineLabel }}</span>
