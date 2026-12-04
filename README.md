@@ -32,8 +32,8 @@ Moment 是一款把复杂待办留在后台、把当前行动放到前台，并�
 
 先启动后端。开发配置使用仓库内被忽略的 H2 文件数据库：
 
-```powershell
-cd backend
+```powershell(ep)
+cd D:\e_project\Moment\backend
 $env:MOMENT_OWNER_EMAIL='owner@moment.local'
 $env:MOMENT_OWNER_PASSWORD='choose-a-local-password'
 $env:SPRING_PROFILES_ACTIVE='dev'
@@ -42,8 +42,8 @@ mvn -Pdev spring-boot:run
 
 再另开powershell启动前端：
 
-```powershell
-cd frontend
+```powershell(ep)
+cd D:\e_project\Moment\frontend
 npm install
 npm run dev
 ```
@@ -53,10 +53,10 @@ npm run dev
 ## 验证
 
 ```powershell
-cd backend
+cd D:\e_project\Moment\backend
 mvn test
 
-cd ..\frontend
+cd D:\e_project\Moment\frontend
 npm test
 npm run typecheck
 npm run build
