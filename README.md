@@ -40,7 +40,7 @@ $env:SPRING_PROFILES_ACTIVE='dev'
 mvn -Pdev spring-boot:run
 ```
 
-再启动前端：
+再另开powershell启动前端：
 
 ```powershell
 cd frontend
