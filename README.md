@@ -13,6 +13,7 @@ Moment 是一款把复杂待办留在后台、把当前行动放到前台，并�
 - 同步：服务端为事实来源，SSE 通知其他设备刷新
 - 提醒：Web Push 在时段开始时发送一次系统通知
 - 账号：单用户私人系统，不开放注册
+- 运维：公开健康检查、Docker 健康依赖、每日数据库备份与 CI 质量门
 
 产品决策见 [docs/DECISIONS.md](docs/DECISIONS.md)，正式设计见 [docs/superpowers/specs/2026-12-02-moment-v1-design.md](docs/superpowers/specs/2026-12-02-moment-v1-design.md)。
 
@@ -65,6 +66,10 @@ npm run test:e2e
 
 Playwright 使用本机 Microsoft Edge，并在需要时复用已经启动的本地前后端。后端测试使用 H2 的 MySQL 兼容模式，因为当前机器没有 Docker。生产数据库兼容性由 Flyway 迁移和 MySQL 编译依赖约束；首次正式部署前仍应在目标 MySQL 环境执行完整冒烟测试。
 
+GitHub Actions 会在 pull request 和 `main` 分支推送时运行 H2 后端测试、MySQL 8.4 集成测试，以及前端测试、类型检查和生产构建。
+
+发布前的依赖审计结果和已知中危构建链问题见 [docs/DEPENDENCY_AUDIT.md](docs/DEPENDENCY_AUDIT.md)。
+
 ## 部署
 
 复制 `.env.example` 为 `.env`，填写域名、数据库密码、单用户凭据和 VAPID 密钥。生成 Web Push 密钥：
@@ -80,6 +85,8 @@ docker compose up -d --build
 ```
 
 `web` 容器使用 Caddy 提供 HTTPS、静态 PWA 和 `/api` 反向代理；`backend` 提供 REST 与 SSE；`mysql` 持久化任务和会话。正式使用前必须配置可访问域名，并在 Android 浏览器中安装 PWA 后开启通知。
+
+生产服务器初始化、健康检查、备份恢复、升级回滚和 Android 验收步骤见 [docs/OPERATIONS.md](docs/OPERATIONS.md)。完成部署后使用 [docs/DOGFOOD_LOG.md](docs/DOGFOOD_LOG.md) 进行 7 天真实试用。
 
 ## 项目结构
 
