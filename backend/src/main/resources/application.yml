@@ -47,3 +47,13 @@ mybatis-plus:
   type-handlers-package: com.moment.persistence
   configuration:
     map-underscore-to-camel-case: true
+
+management:
+  endpoints:
+    web:
+      base-path: /api/actuator
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

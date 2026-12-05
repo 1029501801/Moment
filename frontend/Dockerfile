@@ -1,7 +1,7 @@
 FROM node:24-alpine AS build
 WORKDIR /workspace
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --no-audit --prefer-offline
 COPY . .
 RUN npm run build
 
