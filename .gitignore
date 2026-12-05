@@ -17,6 +17,7 @@ frontend/playwright-report/
 
 # Local execution artifacts
 .superpowers/
+backups/
 
 # IDE and OS
 .idea/

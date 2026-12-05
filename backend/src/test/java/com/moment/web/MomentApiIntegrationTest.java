@@ -14,12 +14,15 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.Map;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -51,6 +54,22 @@ class MomentApiIntegrationTest {
     void unauthenticatedRequestIsRejected() throws Exception {
         mvc.perform(get("/api/dashboard"))
                 .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void healthEndpointIsPublicAndReportsUp() throws Exception {
+        mvc.perform(get("/api/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
+    void backendDoesNotDuplicateEdgeHstsHeader() throws Exception {
+        mvc.perform(get("/api/actuator/health")
+                        .secure(true)
+                        .header("X-Forwarded-Proto", "https"))
+                .andExpect(status().isOk())
+                .andExpect(header().doesNotExist("Strict-Transport-Security"));
     }
 
     @Test
@@ -95,11 +114,16 @@ class MomentApiIntegrationTest {
     @Test
     @WithMockUser(username = "owner@example.test")
     void overlappingExecutionBlocksAreRejected() throws Exception {
-        Instant start = Instant.now().plusSeconds(3600);
-        Instant end = Instant.now().plusSeconds(7200);
+        ZoneId zoneId = ZoneId.of("Asia/Shanghai");
+        ZonedDateTime start = ZonedDateTime.now(zoneId).plusMinutes(10);
+        ZonedDateTime end = start.plusMinutes(30);
+        if (!start.toLocalDate().equals(end.toLocalDate())) {
+            start = start.toLocalDate().plusDays(1).atTime(0, 10).atZone(zoneId);
+            end = start.plusMinutes(30);
+        }
         createScheduledTask("First", start, end).andExpect(status().isCreated());
 
-        createScheduledTask("Second", start.plusSeconds(600), end.plusSeconds(600))
+        createScheduledTask("Second", start.plusMinutes(5), end.plusMinutes(5))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("TASK_SCHEDULE_OVERLAP"));
     }
@@ -187,8 +211,8 @@ class MomentApiIntegrationTest {
 
     private org.springframework.test.web.servlet.ResultActions createScheduledTask(
             String title,
-            Instant start,
-            Instant end
+            ZonedDateTime start,
+            ZonedDateTime end
     ) throws Exception {
         return mvc.perform(post("/api/tasks")
                 .with(csrf())
@@ -196,8 +220,8 @@ class MomentApiIntegrationTest {
                 .content(objectMapper.writeValueAsString(Map.of(
                         "title", title,
                         "type", TaskType.NORMAL.name(),
-                        "scheduledStartAt", start.toString(),
-                        "scheduledEndAt", end.toString()
+                        "scheduledStartAt", start.toInstant().toString(),
+                        "scheduledEndAt", end.toInstant().toString()
                 ))));
     }
 }
